@@ -1,0 +1,50 @@
+<%- include('../partials/header') %>
+
+<div class="page-container page-narrow">
+  <div class="page-header">
+    <h1 class="page-title">My Profile</h1>
+  </div>
+
+  <div class="profile-card">
+    <div class="profile-avatar">
+      <div class="avatar-circle"><%= profileUser.name.charAt(0).toUpperCase() %></div>
+      <div>
+        <h2 class="profile-name"><%= profileUser.name %></h2>
+        <span class="badge badge-approved">Student</span>
+      </div>
+    </div>
+
+    <div class="detail-rows">
+      <div class="detail-row">
+        <span class="detail-key">Roll Number</span>
+        <span class="detail-val"><%= profileUser.roll_no %></span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-key">Email</span>
+        <span class="detail-val"><%= profileUser.email %></span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-key">Department</span>
+        <span class="detail-val"><%= profileUser.department %></span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-key">Year</span>
+        <span class="detail-val"><%= profileUser.year %>st/nd/rd/th Year</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-key">Hostel Room</span>
+        <span class="detail-val"><%= profileUser.hostel_room %></span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-key">Phone</span>
+        <span class="detail-val"><%= profileUser.phone || 'Not provided' %></span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-key">Member Since</span>
+        <span class="detail-val"><%= new Date(profileUser.created_at).toLocaleDateString('en-IN') %></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

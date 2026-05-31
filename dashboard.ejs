@@ -1,0 +1,59 @@
+/**
+ * SCNEM — Client-Side JavaScript
+ * Dark/Light theme toggle, flash auto-dismiss, UX helpers
+ */
+(function () {
+  'use strict';
+
+  // ── Theme Toggle ───────────────────────────────────────────
+  const html = document.documentElement;
+  const themeBtn = document.getElementById('themeToggle');
+  const themeIcon = themeBtn ? themeBtn.querySelector('.theme-icon') : null;
+
+  const saved = localStorage.getItem('scnem-theme') || 'dark';
+  html.setAttribute('data-theme', saved);
+  if (themeIcon) themeIcon.textContent = saved === 'dark' ? '☽' : '☀';
+
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('scnem-theme', next);
+      if (themeIcon) themeIcon.textContent = next === 'dark' ? '☽' : '☀';
+    });
+  }
+
+  // ── Flash Auto-Dismiss ─────────────────────────────────────
+  document.querySelectorAll('.flash').forEach(el => {
+    setTimeout(() => {
+      el.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(-5px)';
+      setTimeout(() => el.remove(), 400);
+    }, 4000);
+  });
+
+  // ── Active Nav Link ────────────────────────────────────────
+  const path = window.location.pathname;
+  document.querySelectorAll('.nav-link').forEach(link => {
+    const href = link.getAttribute('href');
+    if (href && href !== '/' && path.startsWith(href.split('?')[0])) {
+      link.style.color = 'var(--text)';
+      link.style.background = 'var(--bg-card2)';
+    }
+  });
+
+  // ── Late exit hint on new request form ────────────────────
+  const exitInput = document.querySelector('[name="exit_time"]');
+  const lateHint  = document.getElementById('lateHint');
+  const lateNotice = document.getElementById('lateNotice');
+  if (exitInput) {
+    const check = v => {
+      const late = parseInt((v||'').split(':')[0], 10) >= 22;
+      if (lateHint)   lateHint.style.display   = late ? 'block' : 'none';
+      if (lateNotice) lateNotice.style.display  = late ? 'flex'  : 'none';
+    };
+    exitInput.addEventListener('change', e => check(e.target.value));
+    check(exitInput.value);
+  }
+})();

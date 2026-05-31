@@ -1,0 +1,65 @@
+<%- include('../partials/header') %>
+
+<div class="page-container page-narrow">
+  <div class="verify-result <%= valid ? 'verify-success' : 'verify-fail' %>">
+
+    <% if (valid) { %>
+      <div class="verify-icon"><%= scanType === 'exit' ? '🚪' : '🏠' %></div>
+      <h1 class="verify-title"><%= scanType === 'exit' ? 'EXIT AUTHORIZED' : 'ENTRY RECORDED' %></h1>
+      <p class="verify-message"><%= message %></p>
+
+      <div class="verify-details">
+        <div class="detail-row">
+          <span class="detail-key">Student</span>
+          <span class="detail-val"><strong><%= request.student_name %></strong></span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">Roll No.</span>
+          <span class="detail-val"><code><%= request.roll_no %></code></span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">Department</span>
+          <span class="detail-val"><%= request.department %></span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">Hostel Room</span>
+          <span class="detail-val"><%= request.hostel_room %></span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">Destination</span>
+          <span class="detail-val"><%= request.destination %></span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">Permitted Exit</span>
+          <span class="detail-val"><%= request.exit_time %></span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">Expected Return</span>
+          <span class="detail-val"><%= request.expected_return %></span>
+        </div>
+        <% if (request.is_late_exit) { %>
+        <div class="detail-row">
+          <span class="detail-key">⚠️ Note</span>
+          <span class="detail-val" style="color: var(--warning);">This is a LATE EXIT pass (after 10 PM)</span>
+        </div>
+        <% } %>
+      </div>
+
+      <div class="verify-timestamp">
+        Logged at: <strong><%= new Date().toLocaleString('en-IN') %></strong>
+      </div>
+
+    <% } else { %>
+      <div class="verify-icon">❌</div>
+      <h1 class="verify-title">INVALID QR CODE</h1>
+      <p class="verify-message"><%= message %></p>
+      <p class="verify-help">Do NOT allow exit. Ask student to contact admin.</p>
+    <% } %>
+
+    <div class="verify-actions">
+      <a href="/guard/scan" class="btn btn-primary">← Scan Another</a>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

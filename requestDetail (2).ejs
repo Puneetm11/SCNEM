@@ -1,0 +1,48 @@
+<%- include('../partials/header') %>
+
+<div class="page-container page-narrow">
+  <div class="page-header">
+    <h1 class="page-title">Guard QR Scanner</h1>
+    <p class="page-subtitle">Main Gate — SCNEM Verification Terminal</p>
+  </div>
+
+  <div class="guard-scanner-card">
+    <div class="scanner-icon">📱</div>
+    <h2>Scan or Enter QR Token</h2>
+    <p class="scanner-desc">
+      Scan the student's QR code with your device camera, or manually enter the token below.
+      The system auto-detects <strong>EXIT</strong> vs <strong>ENTRY</strong>.
+    </p>
+
+    <form action="/guard/scan/manual" method="POST" class="scanner-form">
+      <div class="form-group">
+        <label class="form-label">QR Token (Manual Entry)</label>
+        <input
+          type="text"
+          name="token"
+          class="form-input scanner-input"
+          placeholder="Paste token from QR code..."
+          required
+          minlength="10"
+        />
+      </div>
+      <button type="submit" class="btn btn-primary btn-full btn-large">
+        🔍 Verify QR Pass
+      </button>
+    </form>
+
+    <% if (scanError) { %>
+      <div class="scan-error"><%= scanError %></div>
+    <% } %>
+  </div>
+
+  <div class="info-box">
+    <div class="info-icon">ℹ</div>
+    <div>
+      <strong>Instructions:</strong> When a student shows their QR pass, ask them to open the pass URL or scan with your device.
+      The verification page auto-logs EXIT on first scan and ENTRY on second scan.
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

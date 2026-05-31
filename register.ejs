@@ -1,0 +1,65 @@
+<%- include('../partials/header') %>
+
+<div class="page-container">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">My Exit Passes</h1>
+      <p class="page-subtitle">All your submitted exit requests</p>
+    </div>
+    <a href="/student/request/new" class="btn btn-primary">+ New Request</a>
+  </div>
+
+  <div class="section-card">
+    <% if (requests.length === 0) { %>
+      <div class="empty-state">
+        <div class="empty-icon">📂</div>
+        <p>You have no exit requests yet.</p>
+        <a href="/student/request/new" class="btn btn-primary btn-sm">Create First Request</a>
+      </div>
+    <% } else { %>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Pass #</th>
+              <th>Reason</th>
+              <th>Destination</th>
+              <th>Exit</th>
+              <th>Return</th>
+              <th>Submitted</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% requests.forEach(req => { %>
+              <tr class="<%= req.is_late_exit ? 'row-highlight' : '' %>">
+                <td><span class="req-id">#<%= req.id %></span></td>
+                <td class="td-truncate"><%= req.reason.substring(0, 40) %><%= req.reason.length > 40 ? '...' : '' %></td>
+                <td><%= req.destination %></td>
+                <td><%= req.exit_time %></td>
+                <td><%= req.expected_return %></td>
+                <td class="td-date"><%= new Date(req.created_at).toLocaleDateString('en-IN') %></td>
+                <td>
+                  <span class="badge badge-<%= req.status %>">
+                    <% if (req.status === 'pending') { %>⏳ Pending<% } %>
+                    <% if (req.status === 'approved') { %>✓ Approved<% } %>
+                    <% if (req.status === 'rejected') { %>✕ Rejected<% } %>
+                  </span>
+                  <% if (req.is_late_exit) { %><span class="badge badge-warning">🌙</span><% } %>
+                </td>
+                <td>
+                  <a href="/student/request/<%= req.id %>" class="btn btn-ghost btn-sm">
+                    <%= req.status === 'approved' ? '📱 QR Pass' : 'View' %>
+                  </a>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    <% } %>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,99 @@
+<%- include('../partials/header') %>
+
+<div class="page-container">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Welcome, <%= user.name.split(' ')[0] %> 👋</h1>
+      <p class="page-subtitle"><%= user.roll_no %> &bull; <%= user.department %> &bull; Room <%= user.hostel_room %></p>
+    </div>
+    <a href="/student/request/new" class="btn btn-primary">+ New Exit Request</a>
+  </div>
+
+  <!-- Stats Row -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-value"><%= stats.total %></div>
+      <div class="stat-label">Total Requests</div>
+    </div>
+    <div class="stat-card stat-pending">
+      <div class="stat-value"><%= stats.pending %></div>
+      <div class="stat-label">Pending</div>
+    </div>
+    <div class="stat-card stat-approved">
+      <div class="stat-value"><%= stats.approved %></div>
+      <div class="stat-label">Approved</div>
+    </div>
+    <div class="stat-card stat-rejected">
+      <div class="stat-value"><%= stats.rejected %></div>
+      <div class="stat-label">Rejected</div>
+    </div>
+  </div>
+
+  <!-- Recent Requests -->
+  <div class="section-card">
+    <div class="section-header">
+      <h2 class="section-title">Recent Requests</h2>
+      <a href="/student/requests" class="btn btn-ghost btn-sm">View All</a>
+    </div>
+
+    <% if (requests.length === 0) { %>
+      <div class="empty-state">
+        <div class="empty-icon">📋</div>
+        <p>No exit requests yet.</p>
+        <a href="/student/request/new" class="btn btn-primary btn-sm">Submit First Request</a>
+      </div>
+    <% } else { %>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Destination</th>
+              <th>Exit Time</th>
+              <th>Return Time</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% requests.forEach(req => { %>
+              <tr>
+                <td><span class="req-id">#<%= req.id %></span></td>
+                <td><%= req.destination %></td>
+                <td><%= req.exit_time %></td>
+                <td><%= req.expected_return %></td>
+                <td>
+                  <span class="badge badge-<%= req.status %>">
+                    <% if (req.status === 'pending') { %>⏳<% } %>
+                    <% if (req.status === 'approved') { %>✓<% } %>
+                    <% if (req.status === 'rejected') { %>✕<% } %>
+                    <%= req.status %>
+                  </span>
+                  <% if (req.is_late_exit) { %>
+                    <span class="badge badge-warning" title="Late exit (after 10 PM)">🌙 Late</span>
+                  <% } %>
+                </td>
+                <td>
+                  <a href="/student/request/<%= req.id %>" class="btn btn-ghost btn-sm">
+                    <% if (req.status === 'approved') { %>View QR<% } else { %>Details<% } %>
+                  </a>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    <% } %>
+  </div>
+
+  <!-- Info Box -->
+  <div class="info-box">
+    <div class="info-icon">ℹ</div>
+    <div>
+      <strong>How it works:</strong> Submit a request → Admin approves → Get QR pass → Show at gate → Guard scans → Exit logged.
+      Exits after <strong>10:00 PM</strong> are flagged and alert the warden automatically.
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

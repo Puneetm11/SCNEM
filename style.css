@@ -1,0 +1,65 @@
+/**
+ * Phase 3: Implementation — Authentication Middleware
+ * MVC Layer: Middleware (Cross-cutting concern)
+ * Role-based access control for all protected routes
+ */
+
+/**
+ * Ensure user is authenticated
+ */
+function isAuthenticated(req, res, next) {
+  if (req.session && req.session.user) {
+    return next();
+  }
+  req.flash('error', 'Please log in to access this page.');
+  res.redirect('/login');
+}
+
+/**
+ * Ensure user has admin role
+ */
+function isAdmin(req, res, next) {
+  if (req.session && req.session.user && req.session.user.role === 'admin') {
+    return next();
+  }
+  req.flash('error', 'Access denied. Admin privileges required.');
+  res.redirect('/login');
+}
+
+/**
+ * Ensure user has student role
+ */
+function isStudent(req, res, next) {
+  if (req.session && req.session.user && req.session.user.role === 'student') {
+    return next();
+  }
+  req.flash('error', 'Access denied. Student account required.');
+  res.redirect('/login');
+}
+
+/**
+ * Ensure user has guard role
+ */
+function isGuard(req, res, next) {
+  if (req.session && req.session.user &&
+      (req.session.user.role === 'guard' || req.session.user.role === 'admin')) {
+    return next();
+  }
+  req.flash('error', 'Access denied. Guard account required.');
+  res.redirect('/login');
+}
+
+/**
+ * Redirect already-logged-in users away from login/register pages
+ */
+function isGuest(req, res, next) {
+  if (req.session && req.session.user) {
+    const role = req.session.user.role;
+    if (role === 'admin') return res.redirect('/admin/dashboard');
+    if (role === 'guard') return res.redirect('/guard/scan');
+    return res.redirect('/student/dashboard');
+  }
+  next();
+}
+
+module.exports = { isAuthenticated, isAdmin, isStudent, isGuard, isGuest };

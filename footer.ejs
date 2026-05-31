@@ -1,0 +1,54 @@
+<%- include('../partials/header') %>
+
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-header">
+      <div class="auth-logo-wrap">◈</div>
+      <h1 class="auth-title">Welcome back</h1>
+      <p class="auth-subtitle">Sign in to SCNEM — Night Exit Monitor</p>
+    </div>
+
+    <form action="/login" method="POST" class="auth-form">
+      <div class="form-group">
+        <label for="email" class="form-label">Email Address</label>
+        <input type="email" id="email" name="email" class="form-input"
+          placeholder="you@college.edu" required autocomplete="email" />
+      </div>
+      <div class="form-group">
+        <label for="password" class="form-label">Password</label>
+        <input type="password" id="password" name="password" class="form-input"
+          placeholder="••••••••" required />
+      </div>
+      <button type="submit" class="btn btn-primary btn-full btn-large" style="margin-top:0.5rem;">
+        Sign In →
+      </button>
+    </form>
+
+    <div class="auth-footer">
+      <p>No account? <a href="/register" class="auth-link">Register here</a></p>
+    </div>
+
+    <div class="auth-demo-creds">
+      <p class="demo-title">Demo Credentials</p>
+      <div class="demo-grid">
+        <div class="demo-item">
+          <span class="demo-role admin">Admin</span>
+          <code>admin@college.edu</code>
+          <code>Admin@123</code>
+        </div>
+        <div class="demo-item">
+          <span class="demo-role student">Student</span>
+          <code>arjun@college.edu</code>
+          <code>Student@123</code>
+        </div>
+        <div class="demo-item">
+          <span class="demo-role guard">Guard</span>
+          <code>guard@college.edu</code>
+          <code>Guard@123</code>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

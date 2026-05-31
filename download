@@ -1,0 +1,17 @@
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="footer-logo">◈</span>
+      <span>SCNEM &mdash; Smart College Night Exit Monitor</span>
+    </div>
+    <div class="footer-info">
+      <span>SE Project &bull; Waterfall Model &bull; 2024</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/main.js"></script>
+</body>
+</html>

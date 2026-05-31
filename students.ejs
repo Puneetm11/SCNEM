@@ -1,0 +1,120 @@
+<%- include('../partials/header') %>
+
+<div class="page-container page-narrow">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Exit Pass #<%= request.id %></h1>
+      <p class="page-subtitle">
+        Submitted on <%= new Date(request.created_at).toLocaleString('en-IN') %>
+        <% if (request.is_late_exit) { %>
+          &bull; <span style="color: var(--warning);">🌙 Late Exit</span>
+        <% } %>
+      </p>
+    </div>
+    <a href="/student/requests" class="btn btn-ghost">← Back</a>
+  </div>
+
+  <!-- Status Banner -->
+  <div class="status-banner status-<%= request.status %>">
+    <% if (request.status === 'pending') { %>
+      <span class="status-icon">⏳</span>
+      <div>
+        <strong>Awaiting Admin Approval</strong>
+        <p>Your request is under review. You'll receive your QR pass once approved.</p>
+      </div>
+    <% } else if (request.status === 'approved') { %>
+      <span class="status-icon">✅</span>
+      <div>
+        <strong>Request Approved!</strong>
+        <p>Show the QR code below at the gate. Guard will scan to log your exit/entry.</p>
+      </div>
+    <% } else { %>
+      <span class="status-icon">❌</span>
+      <div>
+        <strong>Request Rejected</strong>
+        <p>Reason: <%= request.admin_remark || 'No remark provided.' %></p>
+      </div>
+    <% } %>
+  </div>
+
+  <div class="detail-grid">
+    <!-- Request Details -->
+    <div class="detail-card">
+      <h3 class="detail-card-title">Request Details</h3>
+      <div class="detail-rows">
+        <div class="detail-row">
+          <span class="detail-key">Reason</span>
+          <span class="detail-val"><%= request.reason %></span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">Destination</span>
+          <span class="detail-val"><%= request.destination %></span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">Exit Time</span>
+          <span class="detail-val"><%= request.exit_time %></span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">Expected Return</span>
+          <span class="detail-val"><%= request.expected_return %></span>
+        </div>
+        <% if (request.admin_name) { %>
+        <div class="detail-row">
+          <span class="detail-key">Reviewed By</span>
+          <span class="detail-val"><%= request.admin_name %></span>
+        </div>
+        <% } %>
+      </div>
+    </div>
+
+    <!-- QR Code (only for approved) -->
+    <% if (request.status === 'approved' && request.qr_code) { %>
+    <div class="qr-card">
+      <h3 class="detail-card-title">Your QR Exit Pass</h3>
+      <div class="qr-wrapper">
+        <img src="<%= request.qr_code %>" alt="Exit QR Code" class="qr-image" />
+      </div>
+      <p class="qr-instructions">📱 Show this at the main gate. Guard will scan it on exit and entry.</p>
+      <div class="qr-token-display">
+        <span class="token-label">Token:</span>
+        <code class="token-code"><%= request.qr_token.substring(0, 8) %>...</code>
+      </div>
+    </div>
+    <% } %>
+  </div>
+
+  <!-- Gate Logs -->
+  <% if (logs && logs.length > 0) { %>
+  <div class="section-card">
+    <h3 class="section-title">Gate Activity Log</h3>
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>Gate</th>
+            <th>Timestamp</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% logs.forEach(log => { %>
+          <tr>
+            <td>
+              <span class="badge badge-<%= log.scan_type === 'exit' ? 'warning' : 'approved' %>">
+                <%= log.scan_type === 'exit' ? '🚪 EXIT' : '🏠 ENTRY' %>
+              </span>
+            </td>
+            <td><%= log.gate_number %></td>
+            <td><%= new Date(log.scan_time).toLocaleString('en-IN') %></td>
+            <td><%= log.notes || '—' %></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <% } %>
+</div>
+
+<%- include('../partials/footer') %>
